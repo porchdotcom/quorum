@@ -86,7 +86,7 @@ export default function PollPage({ params }: { params: Promise<{ id: string }> }
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Anonymous"
-            className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
+            className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-300"
           />
         </div>
 
@@ -146,7 +146,7 @@ export default function PollPage({ params }: { params: Promise<{ id: string }> }
                 value={answers[q.id]?.freeform ?? ""}
                 onChange={(e) => setAnswer(q.id, "freeform", e.target.value)}
                 rows={3}
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300 resize-none"
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-300 resize-none"
               />
             </div>
           ))}
