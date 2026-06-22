@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Poll, PollMode } from "@/lib/types";
+import Markdown from "@/app/components/Markdown";
 
 const POKER_POINTS = ["1", "2", "3", "5", "8", "13", "?"];
 
@@ -70,9 +71,9 @@ export default function PollPage({ params }: { params: Promise<{ id: string }> }
           </div>
           <h1 className="text-2xl font-bold text-gray-900">{poll.title}</h1>
           {poll.context && (
-            <div className="mt-4 p-4 bg-white border border-gray-200 rounded-lg text-sm text-gray-700 whitespace-pre-wrap leading-relaxed">
+            <Markdown className="mt-4 p-4 bg-white border border-gray-200 rounded-lg text-sm text-gray-700 leading-relaxed">
               {poll.context}
-            </div>
+            </Markdown>
           )}
         </div>
 
@@ -92,13 +93,15 @@ export default function PollPage({ params }: { params: Promise<{ id: string }> }
         <div className="space-y-6">
           {poll.questions.map((q, i) => (
             <div key={q.id} className="bg-white border border-gray-200 rounded-lg p-5">
-              <p className="font-medium text-gray-900 mb-1">
-                {i + 1}. {q.text}
-              </p>
+              <div className="flex gap-1.5 font-medium text-gray-900 mb-1">
+                <span>{i + 1}.</span>
+                <Markdown className="flex-1">{q.text}</Markdown>
+              </div>
               {q.recommendation && (
-                <p className="text-xs text-indigo-600 mb-3">
-                  Claude recommends: <span className="font-medium">{q.recommendation}</span>
-                </p>
+                <div className="text-xs text-indigo-600 mb-3">
+                  Claude recommends:{" "}
+                  <Markdown className="inline font-medium">{q.recommendation}</Markdown>
+                </div>
               )}
 
               {poll.mode === "poker" ? (
